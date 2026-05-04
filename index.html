@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Work-Exercise Intervals — Fat Burn & Muscle Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-warm: #F7F7F5;
+    --text: #1F2937;
+    --text-soft: #4B5563;
+    --text-muted: #9CA3AF;
+    --border: #E5E7EB;
+    --border-soft: #F1F2F4;
+
+    /* Accents */
+    --work: #BBDEFB;
+    --work-deep: #64B5F6;
+    --work-ink: #1565C0;
+
+    --rest: #C8E6C9;
+    --rest-deep: #81C784;
+    --rest-ink: #2E7D32;
+
+    --strength: #FFCDD2;
+    --strength-deep: #EF9A9A;
+    --strength-ink: #C62828;
+
+    --cardio: #FFE0B2;
+    --cardio-deep: #FFB74D;
+    --cardio-ink: #E65100;
+
+    --core: #D1C4E9;
+    --core-deep: #B39DDB;
+    --core-ink: #5E35B5;
+
+    /* Shadows */
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-button: 0 1px 2px rgba(0,0,0,0.05), 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-button-hover: 0 2px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.12);
+    --shadow-elevated: 0 4px 6px rgba(0,0,0,0.05), 0 10px 30px rgba(0,0,0,0.1);
+
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 22px;
+
+    --font-base: 'Century Gothic', CenturyGothic, AppleGothic, 'Roboto', sans-serif;
+    --font-question: 'Roboto', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-base);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    animation: pageFade 0.5s ease both;
+    padding-bottom: 60px;
+  }
+
+  @keyframes pageFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Header ---------- */
+  .polymath-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: saturate(140%) blur(8px);
+  }
+  .polymath-logo {
+    height: 56px;
+    width: auto;
+    display: block;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    background: var(--surface-warm);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+  .user-chip img {
+    width: 30px; height: 30px; border-radius: 50%;
+    object-fit: cover;
+  }
+  .ghost-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: var(--font-base);
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+  }
+  .ghost-button:hover {
+    background: var(--surface-warm);
+    color: var(--text);
+  }
+
+  /* ---------- Layout ---------- */
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 24px;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+    letter-spacing: 0.01em;
+    margin-bottom: 6px;
+    text-align: center;
+    color: var(--text);
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--text-soft);
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 22px;
+  }
+
+  /* ---------- Sign-in screen ---------- */
+  .signin-screen {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px 22px;
+    text-align: center;
+  }
+  .signin-screen h1 {
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+  }
+  .signin-screen p {
+    color: var(--text-soft);
+    max-width: 480px;
+    margin-bottom: 32px;
+    font-size: 1.05rem;
+  }
+  .google-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-base);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    box-shadow: var(--shadow-button);
+    transition: all 0.25s ease;
+  }
+  .google-button:hover {
+    box-shadow: var(--shadow-button-hover);
+    transform: translateY(-1px);
+  }
+  .google-icon {
+    width: 22px; height: 22px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    max-width: 720px;
+    margin-top: 30px;
+  }
+  .feature-pill {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    text-align: left;
+    box-shadow: var(--shadow-card);
+  }
+  .feature-pill .emoji { font-size: 1.5rem; display: block; margin-bottom: 8px; }
+  .feature-pill .title { font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; }
+  .feature-pill .desc { color: var(--text-soft); font-size: 0.82rem; line-height: 1.45; }
+
+  /* ---------- Goal selector ---------- */
+  .goal-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .goal-option {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    font-family: var(--font-base);
+    transition: all 0.2s ease;
+  }
+  .goal-option:hover { border-color: var(--text-muted); }
+  .goal-option.active {
+    border-color: var(--work-deep);
+    background: var(--work);
+    color: var(--work-ink);
+  }
+  .goal-option .label { font-weight: 700; display: block; font-size: 0.95rem; }
+  .goal-option .sub { font-size: 0.78rem; color: var(--text-soft); margin-top: 2px; }
+  .goal-option.active .sub { color: var(--work-ink); opacity: 0.8; }
+
+  /* ---------- Slider rows ---------- */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  @media (min-width: 720px) {
+    .field-row.two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .field {
+    background: var(--surface-warm);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+  }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+  }
+  .field label .value {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .field input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border);
+    outline: none;
+  }
+  .field input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--work-deep);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    transition: transform 0.15s ease;
+  }
+  .field input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  .field input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--work-deep);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+  }
+
+  .field-row.intensity .field input[type="range"]::-webkit-slider-thumb {
+    background: var(--strength-deep);
+  }
+
+  /* ---------- Buttons ---------- */
+  .button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    justify-content: center;
+  }
+  .primary-button {
+    background: var(--work-deep);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-base);
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-button);
+    transition: all 0.25s ease;
+    letter-spacing: 0.01em;
+  }
+  .primary-button:hover {
+    box-shadow: var(--shadow-button-hover);
+    transform: translateY(-1px);
+  }
+  .primary-button:active { transform: translateY(0); }
+  .primary-button.danger { background: #E57373; }
+  .primary-button.success { background: var(--rest-deep); }
+  .primary-button.warm { background: var(--cardio-deep); }
+  .primary-button:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ---------- Timer ---------- */
+  .timer-shell {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 38px 30px;
+    box-shadow: var(--shadow-elevated);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .timer-shell.is-work {
+    background: linear-gradient(180deg, var(--work) 0%, #DCEEFC 100%);
+  }
+  .timer-shell.is-rest-strength {
+    background: linear-gradient(180deg, var(--strength) 0%, #FFE5E8 100%);
+  }
+  .timer-shell.is-rest-cardio {
+    background: linear-gradient(180deg, var(--cardio) 0%, #FFEED1 100%);
+  }
+  .timer-shell.is-rest-core {
+    background: linear-gradient(180deg, var(--core) 0%, #E2DAEF 100%);
+  }
+  .timer-shell.is-rest-active {
+    background: linear-gradient(180deg, var(--rest) 0%, #DBEEDC 100%);
+  }
+  .phase-label {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+  .timer-display {
+    text-align: center;
+    font-family: 'Roboto', monospace;
+    font-size: 5.4rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 8px 0 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--text);
+    width: 0%;
+    transition: width 0.3s linear;
+    border-radius: 999px;
+  }
+  .timer-shell.is-work .progress-fill { background: var(--work-ink); }
+  .timer-shell.is-rest-strength .progress-fill { background: var(--strength-ink); }
+  .timer-shell.is-rest-cardio .progress-fill { background: var(--cardio-ink); }
+  .timer-shell.is-rest-core .progress-fill { background: var(--core-ink); }
+  .timer-shell.is-rest-active .progress-fill { background: var(--rest-ink); }
+
+  .timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Workout card ---------- */
+  .workout-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 22px;
+    border-left: 5px solid var(--work-deep);
+  }
+  .workout-card.cat-strength { border-left-color: var(--strength-deep); }
+  .workout-card.cat-cardio { border-left-color: var(--cardio-deep); }
+  .workout-card.cat-core { border-left-color: var(--core-deep); }
+  .workout-card.cat-active { border-left-color: var(--rest-deep); }
+  .workout-card .category-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .cat-strength .category-tag { background: var(--strength); color: var(--strength-ink); }
+  .cat-cardio .category-tag { background: var(--cardio); color: var(--cardio-ink); }
+  .cat-core .category-tag { background: var(--core); color: var(--core-ink); }
+  .cat-active .category-tag { background: var(--rest); color: var(--rest-ink); }
+
+  .workout-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .workout-card .equipment {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+  .exercise-list {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+  }
+  .exercise-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 0.95rem;
+  }
+  .exercise-list li:last-child { border-bottom: none; }
+  .exercise-list .ex-name { font-weight: 500; }
+  .exercise-list .ex-reps {
+    color: var(--text-soft);
+    font-family: 'Roboto', monospace;
+    font-weight: 500;
+  }
+  .form-tip {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface-warm);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+  .form-tip strong { color: var(--text); }
+
+  /* ---------- Stats / Dashboard ---------- */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .stat-tile {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .stat-tile .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    font-family: 'Roboto', sans-serif;
+  }
+  .stat-tile .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+
+  /* ---------- Schedule timeline ---------- */
+  .timeline {
+    margin-top: 16px;
+    border-left: 2px dashed var(--border);
+    padding-left: 18px;
+  }
+  .timeline-item {
+    position: relative;
+    padding: 8px 0 14px 14px;
+    font-size: 0.92rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+  .timeline-item.is-current::before {
+    background: var(--work-deep);
+    box-shadow: 0 0 0 4px rgba(100,181,246,0.25);
+    animation: ringPulse 1.4s infinite ease-out;
+  }
+  @keyframes ringPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(100,181,246,0.45); }
+    70%  { box-shadow: 0 0 0 12px rgba(100,181,246,0); }
+    100% { box-shadow: 0 0 0 0 rgba(100,181,246,0); }
+  }
+  .timeline-item.is-done { opacity: 0.45; }
+  .timeline-item.is-done .ti-title { text-decoration: line-through; }
+  .ti-time {
+    color: var(--text-muted);
+    font-family: 'Roboto', monospace;
+    font-size: 0.82rem;
+    margin-right: 8px;
+  }
+  .ti-title { font-weight: 500; }
+  .ti-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-left: 8px;
+    background: var(--surface-warm);
+    color: var(--text-soft);
+  }
+
+  /* ---------- Section headings ---------- */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-soft);
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.55);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+    animation: fadeIn 0.25s ease;
+  }
+  .modal-backdrop.is-open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 32px 30px;
+    max-width: 460px;
+    width: 100%;
+    box-shadow: var(--shadow-elevated);
+    text-align: center;
+    animation: popIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal h2 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+  .modal p {
+    color: var(--text-soft);
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .modal .modal-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: wiggle 0.7s ease-in-out infinite alternate;
+  }
+  @keyframes wiggle {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+  }
+
+  /* ---------- Notification banner ---------- */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(140%);
+    background: var(--text);
+    color: white;
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-elevated);
+    font-size: 0.9rem;
+    z-index: 200;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 90%;
+  }
+  .toast.is-show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ---------- Hidden by default ---------- */
+  .hidden { display: none !important; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 600px) {
+    main { padding: 24px 16px; }
+    h1 { font-size: 1.7rem; }
+    .timer-display { font-size: 4rem; }
+    .card { padding: 20px 18px; }
+    .polymath-header { padding: 14px 18px; }
+    .polymath-logo { height: 44px; }
+  }
+
+  /* ---------- Settings rows ---------- */
+  .equipment-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .equipment-chip {
+    background: var(--surface-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .equipment-chip .emoji { font-size: 1.4rem; }
+  .equipment-chip .name { font-weight: 700; }
+  .equipment-chip .weight { color: var(--text-soft); font-size: 0.82rem; }
+
+  /* ---------- Live workout view ---------- */
+  .live-workout {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+    margin-top: 18px;
+  }
+  .live-workout .step-counter {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+  .live-workout .step-name {
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .live-workout .step-target {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+  }
+  .step-progress {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s ease;
+  }
+  .step-dot.is-done { background: var(--rest-deep); }
+  .step-dot.is-current {
+    background: var(--work-deep);
+    transform: scale(1.4);
+  }
+
+  /* ---------- History list ---------- */
+  .history-list {
+    margin-top: 14px;
+  }
+  .history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 0.92rem;
+  }
+  .history-row:last-child { border-bottom: none; }
+  .history-row .when {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-family: 'Roboto', monospace;
+  }
+  .history-row .what { font-weight: 500; }
+  .history-row .badge {
+    background: var(--surface-warm);
+    color: var(--text-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+  }
+  .empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px 20px;
+    font-size: 0.92rem;
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    .polymath-header, .timer-controls, .button-row, .ghost-button,
+    input[type="range"], .modal-backdrop, .toast, .header-actions,
+    #signinScreen, .live-workout, .timer-shell, .goal-row, .field {
+      display: none !important;
+    }
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    @page { size: A4; margin: 15mm 20mm; }
+  }
+</style>
+</head>
+<body>
+
+<header class="polymath-header">
+  <img src="https://dl.dropboxusercontent.com/scl/fi/h40yjlyg8ldefwfaa3dib/polymath-logo-sticker.png?rlkey=o1ra4taqy79gt9t8u096v82zj" alt="Polymath" class="polymath-logo" />
+  <div class="header-actions" id="headerActions"></div>
+</header>
+
+<!-- ============================================================== -->
+<!-- SIGN-IN SCREEN                                                  -->
+<!-- ============================================================== -->
+<section class="signin-screen" id="signinScreen">
+  <h1>Work Hard. Train Smart.</h1>
+  <p>An interval coach that loops your work sessions with optimal exercise bursts using your kettlebells, dumbbell, and medicine ball — built around fat burn and muscle build.</p>
+
+  <button class="google-button" id="googleSigninBtn">
+    <svg class="google-icon" viewBox="0 0 48 48">
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 8 3l5.7-5.7C33.6 6.4 29 4.5 24 4.5 13.2 4.5 4.5 13.2 4.5 24S13.2 43.5 24 43.5 43.5 34.8 43.5 24c0-1.2-.1-2.3-.4-3.5z"/>
+      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.2 19 13.5 24 13.5c3 0 5.8 1.1 8 3l5.7-5.7C33.6 7.4 29 5.5 24 5.5 16.3 5.5 9.7 9.8 6.3 14.7z"/>
+      <path fill="#4CAF50" d="M24 43.5c4.9 0 9.4-1.9 12.8-4.9l-5.9-5c-2 1.4-4.5 2.4-7 2.4-5.2 0-9.7-3.3-11.3-8l-6.6 5.1C9.6 39.1 16.2 43.5 24 43.5z"/>
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.7l5.9 5C40.5 36 43.5 30.5 43.5 24c0-1.2-.1-2.3-.4-3.5z"/>
+    </svg>
+    Continue with Google
+  </button>
+
+  <div class="feature-grid">
+    <div class="feature-pill">
+      <span class="emoji">⏱️</span>
+      <div class="title">Pomodoro intervals</div>
+      <div class="desc">Adjustable work blocks (25–90 min) followed by exercise bursts (3–10 min).</div>
+    </div>
+    <div class="feature-pill">
+      <span class="emoji">🔥</span>
+      <div class="title">Fat burn + muscle</div>
+      <div class="desc">Strength rotates with HIIT bursts to spike heart rate and build lean mass.</div>
+    </div>
+    <div class="feature-pill">
+      <span class="emoji">🏋️</span>
+      <div class="title">Your equipment</div>
+      <div class="desc">20 kg KB, 15 kg DB, 4 kg KB, 5 kg medicine ball — auto-programmed.</div>
+    </div>
+    <div class="feature-pill">
+      <span class="emoji">🔔</span>
+      <div class="title">Loud alarms</div>
+      <div class="desc">Audio chimes plus browser notifications when each phase ends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- MAIN APP                                                        -->
+<!-- ============================================================== -->
+<main id="appMain" class="hidden">
+
+  <!-- Setup card (shown before session starts) -->
+  <section id="setupView">
+    <h1>Daily Regime Builder</h1>
+    <p class="subtitle">Set your goal and intervals. The app picks the right exercise for each break.</p>
+
+    <div class="card">
+      <div class="section-title">Your Goal</div>
+      <div class="goal-row" id="goalRow">
+        <button class="goal-option" data-goal="balanced">
+          <span class="label">Balanced</span>
+          <span class="sub">Fat burn + muscle</span>
+        </button>
+        <button class="goal-option" data-goal="fatburn">
+          <span class="label">Fat Burn</span>
+          <span class="sub">More cardio bursts</span>
+        </button>
+        <button class="goal-option" data-goal="muscle">
+          <span class="label">Muscle Build</span>
+          <span class="sub">More heavy lifts</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Interval Settings</div>
+      <div class="field-row two-col">
+        <div class="field">
+          <label>Work block <span class="value"><span id="workMinVal">50</span> min</span></label>
+          <input type="range" id="workMinSlider" min="15" max="90" step="5" value="50" />
+        </div>
+        <div class="field">
+          <label>Exercise burst <span class="value"><span id="restMinVal">7</span> min</span></label>
+          <input type="range" id="restMinSlider" min="3" max="15" step="1" value="7" />
+        </div>
+      </div>
+      <div class="field-row two-col">
+        <div class="field">
+          <label>Total session <span class="value"><span id="totalHrVal">4</span> hr</span></label>
+          <input type="range" id="totalHrSlider" min="1" max="10" step="0.5" value="4" />
+        </div>
+        <div class="field">
+          <label>Intensity <span class="value" id="intensityLabel">Moderate</span></label>
+          <input type="range" id="intensitySlider" min="1" max="3" step="1" value="2" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Available Equipment</div>
+      <div class="equipment-list">
+        <div class="equipment-chip"><span class="emoji">🟠</span><span><span class="name">Kettlebell</span><br/><span class="weight">20 kg — heavy</span></span></div>
+        <div class="equipment-chip"><span class="emoji">⚫</span><span><span class="name">Dumbbell</span><br/><span class="weight">15 kg — moderate</span></span></div>
+        <div class="equipment-chip"><span class="emoji">🟡</span><span><span class="name">Kettlebell</span><br/><span class="weight">4 kg — light/HIIT</span></span></div>
+        <div class="equipment-chip"><span class="emoji">🔴</span><span><span class="name">Medicine Ball</span><br/><span class="weight">5 kg — explosive</span></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Today's Plan Preview</div>
+      <div class="timeline" id="planPreview"></div>
+    </div>
+
+    <div class="button-row">
+      <button class="primary-button" id="startSessionBtn">Start Session ▶</button>
+      <button class="ghost-button" id="enableNotifsBtn">Enable Notifications 🔔</button>
+    </div>
+  </section>
+
+  <!-- Live session view -->
+  <section id="sessionView" class="hidden">
+    <div class="timer-shell" id="timerShell">
+      <div class="phase-label" id="phaseLabel">Work</div>
+      <div class="timer-display" id="timerDisplay">50:00</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="timer-controls">
+        <button class="primary-button" id="pauseBtn">Pause</button>
+        <button class="ghost-button" id="skipBtn">Skip ⏭</button>
+        <button class="ghost-button" id="endSessionBtn">End Session</button>
+      </div>
+    </div>
+
+    <!-- Live workout instructions during exercise phase -->
+    <div id="liveWorkoutContainer" class="hidden"></div>
+
+    <div class="stats-grid">
+      <div class="stat-tile">
+        <div class="stat-value" id="statBlocks">0</div>
+        <div class="stat-label">Work Blocks Done</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value" id="statBursts">0</div>
+        <div class="stat-label">Exercise Bursts</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value" id="statMinutes">0</div>
+        <div class="stat-label">Active Min</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value" id="statCalories">~0</div>
+        <div class="stat-label">Est. Calories</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Session Timeline</div>
+      <div class="timeline" id="sessionTimeline"></div>
+    </div>
+  </section>
+
+  <!-- History card (always available) -->
+  <section id="historyView" class="hidden">
+    <div class="card">
+      <div class="section-title">Recent Sessions</div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================== -->
+<!-- ALARM MODAL                                                     -->
+<!-- ============================================================== -->
+<div class="modal-backdrop" id="alarmModal">
+  <div class="modal">
+    <span class="modal-icon" id="modalIcon">⏰</span>
+    <h2 id="modalTitle">Time's up!</h2>
+    <p id="modalText">Your work block is done. Time for a quick burst.</p>
+    <button class="primary-button" id="modalDismiss">Let's go</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================== -->
+<!-- FIREBASE                                                        -->
+<!-- ============================================================== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+  // ============================================================
+  //   FIREBASE INIT
+  // ============================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyAUSI3Uh28IeqASEp0JhH4QPaVt-O3meBo",
+    authDomain: "mathgen--app.firebaseapp.com",
+    projectId: "mathgen--app",
+    storageBucket: "mathgen--app.firebasestorage.app",
+    messagingSenderId: "165654161198",
+    appId: "1:165654161198:web:16c8bd60eb3a2aa7edbcbf",
+    measurementId: "G-0MWZFG211D"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  // ============================================================
+  //   EXERCISE LIBRARY — based on Zhi Kai's equipment
+  // ============================================================
+  // Categories: strength | cardio | core | active
+  // Difficulty mapping is used for intensity scaling.
+  const EXERCISE_LIBRARY = [
+    // ============ STRENGTH (heavier loads, slower tempo) ============
+    {
+      id: "kb_swing_heavy",
+      name: "Heavy KB Swings",
+      category: "strength",
+      equipment: "20 kg kettlebell",
+      target: "Posterior chain — glutes, hamstrings, back",
+      formTip: "Hinge at the hips, drive with the glutes. The bell floats to chest height — let it, don't lift it. Crisp lockout at the top, neutral spine throughout.",
+      sets: [
+        { name: "Two-handed swing", target: "12 reps" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Two-handed swing", target: "12 reps" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Two-handed swing", target: "10 reps" }
+      ],
+      goalFit: { muscle: 1.0, fatburn: 0.7, balanced: 0.9 }
+    },
+    {
+      id: "kb_goblet_squat",
+      name: "Goblet Squats",
+      category: "strength",
+      equipment: "20 kg kettlebell",
+      target: "Quads, glutes, core",
+      formTip: "Hold the bell tight to your chest. Knees track over toes, chest tall, sit between the heels. Pause briefly at the bottom.",
+      sets: [
+        { name: "Goblet squat", target: "10 reps" },
+        { name: "Rest", target: "25 sec" },
+        { name: "Goblet squat", target: "10 reps" },
+        { name: "Rest", target: "25 sec" },
+        { name: "Goblet squat", target: "8 reps" }
+      ],
+      goalFit: { muscle: 1.0, fatburn: 0.6, balanced: 0.85 }
+    },
+    {
+      id: "db_press_row",
+      name: "DB Press + Row",
+      category: "strength",
+      equipment: "15 kg dumbbell",
+      target: "Shoulders, chest, lats",
+      formTip: "Single-arm overhead press, then bent-over row on the same side. Keep the core braced — your trunk shouldn't twist.",
+      sets: [
+        { name: "Press + row, right", target: "8 each" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Press + row, left", target: "8 each" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Press + row, right", target: "6 each" },
+        { name: "Press + row, left", target: "6 each" }
+      ],
+      goalFit: { muscle: 1.0, fatburn: 0.65, balanced: 0.85 }
+    },
+    {
+      id: "kb_clean_press",
+      name: "KB Clean & Press",
+      category: "strength",
+      equipment: "20 kg kettlebell",
+      target: "Full body, shoulders, posterior chain",
+      formTip: "Clean to the rack with elbow tucked, then drive overhead. Lockout fully — biceps near the ear. One side at a time.",
+      sets: [
+        { name: "Clean & press, right", target: "5 reps" },
+        { name: "Rest", target: "30 sec" },
+        { name: "Clean & press, left", target: "5 reps" },
+        { name: "Rest", target: "30 sec" },
+        { name: "Clean & press, right", target: "5 reps" },
+        { name: "Clean & press, left", target: "5 reps" }
+      ],
+      goalFit: { muscle: 0.95, fatburn: 0.8, balanced: 1.0 }
+    },
+    {
+      id: "db_split_squat",
+      name: "DB Bulgarian Split Squat",
+      category: "strength",
+      equipment: "15 kg dumbbell",
+      target: "Quads, glutes, single-leg stability",
+      formTip: "Rear foot elevated on a chair. Drop the back knee straight down, push through the front heel. Hold the dumbbell goblet-style or at your side.",
+      sets: [
+        { name: "Split squat, right", target: "8 reps" },
+        { name: "Split squat, left", target: "8 reps" },
+        { name: "Rest", target: "30 sec" },
+        { name: "Split squat, right", target: "8 reps" },
+        { name: "Split squat, left", target: "8 reps" }
+      ],
+      goalFit: { muscle: 1.0, fatburn: 0.65, balanced: 0.9 }
+    },
+    {
+      id: "db_rdl",
+      name: "DB Romanian Deadlift",
+      category: "strength",
+      equipment: "15 kg dumbbell (one-handed) or 20 kg KB",
+      target: "Hamstrings, glutes, lower back",
+      formTip: "Soft knees, hinge at the hips, slide the weight down the front of the legs. Stop when you feel a deep hamstring stretch — don't round the back.",
+      sets: [
+        { name: "RDL", target: "12 reps" },
+        { name: "Rest", target: "25 sec" },
+        { name: "RDL", target: "12 reps" },
+        { name: "Rest", target: "25 sec" },
+        { name: "RDL", target: "10 reps" }
+      ],
+      goalFit: { muscle: 1.0, fatburn: 0.6, balanced: 0.85 }
+    },
+
+    // ============ CARDIO / HIIT (fast tempo, high HR) ============
+    {
+      id: "kb_swing_light",
+      name: "HIIT KB Swings",
+      category: "cardio",
+      equipment: "4 kg kettlebell",
+      target: "Heart rate spike, fat burn",
+      formTip: "Light bell, fast pace. Aim for one swing per second. Big breath out at the top of every rep.",
+      sets: [
+        { name: "Fast swings", target: "30 sec" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Fast swings", target: "30 sec" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Fast swings", target: "30 sec" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Fast swings", target: "30 sec" }
+      ],
+      goalFit: { muscle: 0.5, fatburn: 1.0, balanced: 0.85 }
+    },
+    {
+      id: "ball_slams",
+      name: "Medicine Ball Slams",
+      category: "cardio",
+      equipment: "5 kg medicine ball",
+      target: "Full body explosive, calorie burn",
+      formTip: "Ball overhead, then drive it into the ground with everything — hips, lats, abs all firing. Catch on the bounce, repeat.",
+      sets: [
+        { name: "Slams", target: "20 sec on" },
+        { name: "Rest", target: "10 sec" },
+        { name: "Slams", target: "20 sec on" },
+        { name: "Rest", target: "10 sec" },
+        { name: "Slams", target: "20 sec on" },
+        { name: "Rest", target: "10 sec" },
+        { name: "Slams", target: "20 sec on" },
+        { name: "Rest", target: "10 sec" }
+      ],
+      goalFit: { muscle: 0.55, fatburn: 1.0, balanced: 0.85 }
+    },
+    {
+      id: "thruster",
+      name: "Thrusters",
+      category: "cardio",
+      equipment: "4 kg kettlebell or 5 kg ball",
+      target: "Heart rate, full-body conditioning",
+      formTip: "Front squat into an overhead press in one fluid motion. Drive through the legs to launch the weight up.",
+      sets: [
+        { name: "Thrusters", target: "40 sec on" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Thrusters", target: "40 sec on" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Thrusters", target: "40 sec on" }
+      ],
+      goalFit: { muscle: 0.65, fatburn: 1.0, balanced: 0.95 }
+    },
+    {
+      id: "burpees",
+      name: "Burpees",
+      category: "cardio",
+      equipment: "Bodyweight",
+      target: "Heart rate, fat burn",
+      formTip: "Full burpee with chest to floor and a jump at the top. Pace it — don't blow up in the first 10 seconds.",
+      sets: [
+        { name: "Burpees", target: "30 sec on" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Burpees", target: "30 sec on" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Burpees", target: "30 sec on" }
+      ],
+      goalFit: { muscle: 0.5, fatburn: 1.0, balanced: 0.8 }
+    },
+    {
+      id: "ball_chest_pass",
+      name: "Wall Ball / Chest Pass",
+      category: "cardio",
+      equipment: "5 kg medicine ball",
+      target: "Quads, shoulders, conditioning",
+      formTip: "Squat down deep, then explode up and chest-pass the ball into a wall above eye level. Catch and re-squat.",
+      sets: [
+        { name: "Wall balls", target: "30 sec" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Wall balls", target: "30 sec" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Wall balls", target: "30 sec" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Wall balls", target: "30 sec" }
+      ],
+      goalFit: { muscle: 0.7, fatburn: 0.95, balanced: 0.9 }
+    },
+
+    // ============ CORE ============
+    {
+      id: "ball_russian_twist",
+      name: "Russian Twists",
+      category: "core",
+      equipment: "5 kg medicine ball",
+      target: "Obliques, deep core",
+      formTip: "Heels off the floor, lean back to ~45°. Tap the ball lightly on each side — don't just throw it side to side.",
+      sets: [
+        { name: "Russian twists", target: "20 reps" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Russian twists", target: "20 reps" },
+        { name: "Rest", target: "15 sec" },
+        { name: "Russian twists", target: "20 reps" }
+      ],
+      goalFit: { muscle: 0.7, fatburn: 0.6, balanced: 0.8 }
+    },
+    {
+      id: "kb_suitcase_carry",
+      name: "Suitcase Carry",
+      category: "core",
+      equipment: "20 kg KB or 15 kg DB",
+      target: "Anti-lateral flexion, grip, obliques",
+      formTip: "Carry the weight in one hand, walk slowly with a tall, straight torso. Don't lean — fight the pull.",
+      sets: [
+        { name: "Carry, right", target: "30 sec" },
+        { name: "Carry, left", target: "30 sec" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Carry, right", target: "30 sec" },
+        { name: "Carry, left", target: "30 sec" }
+      ],
+      goalFit: { muscle: 0.85, fatburn: 0.65, balanced: 0.85 }
+    },
+    {
+      id: "ball_v_up",
+      name: "Med Ball V-ups",
+      category: "core",
+      equipment: "5 kg medicine ball",
+      target: "Rectus abdominis, hip flexors",
+      formTip: "Lie flat, ball overhead. Lift legs and torso simultaneously, pass the ball to the feet at the top, lower with control.",
+      sets: [
+        { name: "V-up pass", target: "10 reps" },
+        { name: "Rest", target: "20 sec" },
+        { name: "V-up pass", target: "10 reps" },
+        { name: "Rest", target: "20 sec" },
+        { name: "V-up pass", target: "10 reps" }
+      ],
+      goalFit: { muscle: 0.75, fatburn: 0.7, balanced: 0.85 }
+    },
+    {
+      id: "plank_drag",
+      name: "Plank Pull-Through",
+      category: "core",
+      equipment: "4 kg kettlebell",
+      target: "Core stability, anti-rotation",
+      formTip: "High plank position. Reach across with one hand, drag the bell to the other side. Keep hips square — no twisting.",
+      sets: [
+        { name: "Pull-through", target: "10 reps each side" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Pull-through", target: "10 reps each side" },
+        { name: "Rest", target: "20 sec" },
+        { name: "Pull-through", target: "8 reps each side" }
+      ],
+      goalFit: { muscle: 0.7, fatburn: 0.7, balanced: 0.8 }
+    },
+
+    // ============ ACTIVE RECOVERY (used between back-to-back lifts) ============
+    {
+      id: "mobility_flow",
+      name: "Mobility Flow",
+      category: "active",
+      equipment: "Bodyweight",
+      target: "Spine, hips, shoulders — counter desk posture",
+      formTip: "Slow, deliberate movement. Breathe deeply. The point is to undo what 50 minutes of sitting did to your hips and thoracic spine.",
+      sets: [
+        { name: "Cat-cow", target: "8 reps" },
+        { name: "World's greatest stretch", target: "5 each side" },
+        { name: "Hip flexor stretch", target: "30 sec each" },
+        { name: "Thoracic rotation", target: "8 each side" },
+        { name: "Standing forward fold", target: "30 sec" }
+      ],
+      goalFit: { muscle: 0.5, fatburn: 0.4, balanced: 0.7 }
+    },
+    {
+      id: "walk_breathe",
+      name: "Brisk Walk + Breath",
+      category: "active",
+      equipment: "Bodyweight",
+      target: "Recovery, mental reset, light fat burn",
+      formTip: "Out the front door, brisk pace. Box-breathe (4 in, 4 hold, 4 out, 4 hold) for the duration.",
+      sets: [
+        { name: "Brisk walk", target: "Full duration" }
+      ],
+      goalFit: { muscle: 0.3, fatburn: 0.6, balanced: 0.5 }
+    }
+  ];
+
+  // ============================================================
+  //   STATE
+  // ============================================================
+  const state = {
+    user: null,
+    config: {
+      goal: "balanced",
+      workMin: 50,
+      restMin: 7,
+      totalHr: 4,
+      intensity: 2
+    },
+    plan: [],          // ordered list of phases
+    currentIndex: 0,
+    secondsLeft: 0,
+    isRunning: false,
+    isPaused: false,
+    timerHandle: null,
+    sessionStart: null,
+    blocksDone: 0,
+    burstsDone: 0,
+    activeMinutes: 0,
+    sessionLog: [],
+    notificationsAllowed: false,
+    audioCtx: null,
+    wakeLock: null,
+    /** rotation index for variety */
+    rotationCounter: 0
+  };
+
+  // ============================================================
+  //   DOM SHORTCUTS
+  // ============================================================
+  const $ = id => document.getElementById(id);
+
+  // ============================================================
+  //   AUTH
+  // ============================================================
+  $("googleSigninBtn").addEventListener("click", function() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).then(function(result) {
+      // onAuthStateChanged will pick this up
+    }).catch(function(err) {
+      console.error("Sign-in error", err);
+      showToast("Sign-in failed. Please try again.");
+    });
+  });
+
+  auth.onAuthStateChanged(function(user) {
+    if (user) {
+      state.user = user;
+      enterApp();
+      loadHistory();
+    } else {
+      state.user = null;
+      $("signinScreen").classList.remove("hidden");
+      $("appMain").classList.add("hidden");
+      $("headerActions").innerHTML = "";
+    }
+  });
+
+  function enterApp() {
+    $("signinScreen").classList.add("hidden");
+    $("appMain").classList.remove("hidden");
+    renderHeaderUser();
+    renderPlanPreview();
+  }
+
+  function renderHeaderUser() {
+    if (!state.user) return;
+    const name = state.user.displayName || state.user.email;
+    const photo = state.user.photoURL || "";
+    $("headerActions").innerHTML =
+      '<div class="user-chip">' +
+        (photo ? '<img src="'+photo+'" alt="">' : '') +
+        '<span>' + escapeHtml(name) + '</span>' +
+      '</div>' +
+      '<button class="ghost-button" id="signOutBtn">Sign out</button>';
+    $("signOutBtn").addEventListener("click", function() {
+      stopTimer();
+      auth.signOut();
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function(c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ============================================================
+  //   GOAL & SLIDERS
+  // ============================================================
+  document.querySelectorAll(".goal-option").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".goal-option").forEach(function(o) { o.classList.remove("active"); });
+      btn.classList.add("active");
+      state.config.goal = btn.dataset.goal;
+      renderPlanPreview();
+    });
+  });
+  // Default selected
+  document.querySelector('.goal-option[data-goal="balanced"]').classList.add("active");
+
+  $("workMinSlider").addEventListener("input", function(e) {
+    state.config.workMin = parseInt(e.target.value, 10);
+    $("workMinVal").textContent = state.config.workMin;
+    renderPlanPreview();
+  });
+  $("restMinSlider").addEventListener("input", function(e) {
+    state.config.restMin = parseInt(e.target.value, 10);
+    $("restMinVal").textContent = state.config.restMin;
+    renderPlanPreview();
+  });
+  $("totalHrSlider").addEventListener("input", function(e) {
+    state.config.totalHr = parseFloat(e.target.value);
+    $("totalHrVal").textContent = state.config.totalHr;
+    renderPlanPreview();
+  });
+  $("intensitySlider").addEventListener("input", function(e) {
+    state.config.intensity = parseInt(e.target.value, 10);
+    $("intensityLabel").textContent = ["", "Easy", "Moderate", "Hard"][state.config.intensity];
+    renderPlanPreview();
+  });
+
+  // ============================================================
+  //   PLAN GENERATION
+  // ============================================================
+  /**
+   * Smart logic for picking exercise category for each break.
+   * Rotates through:
+   *   strength → cardio → core → strength → cardio → active(walk)
+   * but biased by goal (fatburn → more cardio; muscle → more strength).
+   */
+  function pickExerciseCategoryForBreak(breakIndex, goal) {
+    // Default rotation pattern (length 6)
+    let pattern;
+    if (goal === "muscle") {
+      pattern = ["strength", "core", "strength", "cardio", "strength", "active"];
+    } else if (goal === "fatburn") {
+      pattern = ["cardio", "strength", "cardio", "core", "cardio", "active"];
+    } else {
+      pattern = ["strength", "cardio", "core", "strength", "cardio", "active"];
+    }
+    return pattern[breakIndex % pattern.length];
+  }
+
+  /**
+   * Pick the best exercise of a given category, taking the goal into account
+   * and avoiding the most recently used IDs to keep variety.
+   */
+  function pickExerciseFromCategory(category, goal, recentIds) {
+    const candidates = EXERCISE_LIBRARY.filter(function(ex) {
+      return ex.category === category;
+    });
+    // Score by goal fit and lack of recency
+    const scored = candidates.map(function(ex) {
+      let score = ex.goalFit[goal] || 0.5;
+      // penalize recent
+      const recencyIdx = recentIds.indexOf(ex.id);
+      if (recencyIdx >= 0) {
+        // most recent (idx 0) gets biggest penalty
+        score -= (1 - recencyIdx * 0.2);
+      }
+      // small random jitter so consecutive sessions vary
+      score += Math.random() * 0.15;
+      return { ex: ex, score: score };
+    });
+    scored.sort(function(a, b) { return b.score - a.score; });
+    return scored[0].ex;
+  }
+
+  function buildPlan() {
+    const cfg = state.config;
+    const totalMin = cfg.totalHr * 60;
+    const cycleMin = cfg.workMin + cfg.restMin;
+    const cycles = Math.max(1, Math.floor(totalMin / cycleMin));
+    const plan = [];
+    const recentIds = [];
+
+    for (let i = 0; i < cycles; i++) {
+      // Work block
+      plan.push({
+        type: "work",
+        durationSec: cfg.workMin * 60,
+        title: "Focused work block",
+        exercise: null
+      });
+      // Exercise burst
+      const category = pickExerciseCategoryForBreak(i, cfg.goal);
+      const exercise = pickExerciseFromCategory(category, cfg.goal, recentIds);
+      recentIds.unshift(exercise.id);
+      if (recentIds.length > 4) recentIds.pop();
+      plan.push({
+        type: "rest",
+        durationSec: cfg.restMin * 60,
+        title: exercise.name,
+        exercise: exercise,
+        category: category
+      });
+    }
+    return plan;
+  }
+
+  function renderPlanPreview() {
+    const plan = buildPlan();
+    const html = plan.map(function(ph, i) {
+      const startMin = plan.slice(0, i).reduce(function(sum, p) { return sum + p.durationSec / 60; }, 0);
+      const startStr = formatClockOffset(startMin);
+      if (ph.type === "work") {
+        return '<div class="timeline-item">' +
+          '<span class="ti-time">' + startStr + '</span>' +
+          '<span class="ti-title">Work block</span>' +
+          '<span class="ti-tag">' + (ph.durationSec / 60) + ' min</span>' +
+        '</div>';
+      } else {
+        return '<div class="timeline-item">' +
+          '<span class="ti-time">' + startStr + '</span>' +
+          '<span class="ti-title">' + escapeHtml(ph.exercise.name) + '</span>' +
+          '<span class="ti-tag" style="background:' + tagBg(ph.category) + '; color:' + tagInk(ph.category) + ';">' + ph.category + '</span>' +
+        '</div>';
+      }
+    }).join("");
+    $("planPreview").innerHTML = html || '<p class="empty-state">Adjust the sliders to build your plan.</p>';
+  }
+
+  function tagBg(cat) {
+    return ({
+      strength: "#FFCDD2",
+      cardio: "#FFE0B2",
+      core: "#D1C4E9",
+      active: "#C8E6C9"
+    })[cat] || "#F1F2F4";
+  }
+  function tagInk(cat) {
+    return ({
+      strength: "#C62828",
+      cardio: "#E65100",
+      core: "#5E35B5",
+      active: "#2E7D32"
+    })[cat] || "#4B5563";
+  }
+
+  function formatClockOffset(minOffset) {
+    const totalMin = Math.round(minOffset);
+    const hr = Math.floor(totalMin / 60);
+    const min = totalMin % 60;
+    if (hr === 0) return "+" + min + "m";
+    return "+" + hr + "h " + (min ? min + "m" : "");
+  }
+
+  function formatTimeHHMMSS(date) {
+    const h = date.getHours().toString().padStart(2, "0");
+    const m = date.getMinutes().toString().padStart(2, "0");
+    return h + ":" + m;
+  }
+
+  // ============================================================
+  //   START SESSION
+  // ============================================================
+  $("startSessionBtn").addEventListener("click", function() {
+    state.plan = buildPlan();
+    state.currentIndex = 0;
+    state.blocksDone = 0;
+    state.burstsDone = 0;
+    state.activeMinutes = 0;
+    state.sessionStart = new Date();
+    state.sessionLog = [];
+
+    // Try to pre-arm audio (browsers require a user gesture)
+    primeAudio();
+
+    // Try to keep screen awake
+    requestWakeLock();
+
+    $("setupView").classList.add("hidden");
+    $("sessionView").classList.remove("hidden");
+
+    startPhase(0);
+  });
+
+  // ============================================================
+  //   TIMER LOGIC
+  // ============================================================
+  function startPhase(index) {
+    if (index >= state.plan.length) {
+      finishSession();
+      return;
+    }
+    state.currentIndex = index;
+    const phase = state.plan[index];
+    state.secondsLeft = phase.durationSec;
+    state.isRunning = true;
+    state.isPaused = false;
+
+    renderTimer();
+    renderSessionTimeline();
+    renderLiveWorkout();
+    updateStats();
+    $("pauseBtn").textContent = "Pause";
+
+    if (state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(tickTimer, 1000);
+  }
+
+  function tickTimer() {
+    if (state.isPaused) return;
+    state.secondsLeft--;
+    renderTimer();
+    if (state.secondsLeft <= 0) {
+      onPhaseComplete();
+    }
+  }
+
+  function onPhaseComplete() {
+    const phase = state.plan[state.currentIndex];
+    if (phase.type === "work") {
+      state.blocksDone++;
+    } else {
+      state.burstsDone++;
+      state.activeMinutes += phase.durationSec / 60;
+    }
+    state.sessionLog.push({
+      type: phase.type,
+      title: phase.type === "work" ? "Work block" : phase.exercise.name,
+      durationSec: phase.durationSec,
+      finishedAt: new Date().toISOString()
+    });
+
+    fireAlarm(phase);
+
+    setTimeout(function() {
+      startPhase(state.currentIndex + 1);
+    }, 800);
+  }
+
+  function renderTimer() {
+    const phase = state.plan[state.currentIndex];
+    if (!phase) return;
+    const min = Math.floor(state.secondsLeft / 60);
+    const sec = state.secondsLeft % 60;
+    $("timerDisplay").textContent =
+      String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+
+    const pct = 100 * (1 - state.secondsLeft / phase.durationSec);
+    $("progressFill").style.width = Math.min(100, Math.max(0, pct)) + "%";
+
+    const shell = $("timerShell");
+    shell.classList.remove("is-work", "is-rest-strength", "is-rest-cardio", "is-rest-core", "is-rest-active");
+    if (phase.type === "work") {
+      shell.classList.add("is-work");
+      $("phaseLabel").textContent = "Deep Work";
+    } else {
+      shell.classList.add("is-rest-" + phase.category);
+      $("phaseLabel").textContent = "Move — " + phase.category;
+    }
+
+    // Tab title shows live timer
+    document.title = (phase.type === "work" ? "▶ Work " : "🔥 Move ") +
+                     String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+  }
+
+  function renderLiveWorkout() {
+    const phase = state.plan[state.currentIndex];
+    const container = $("liveWorkoutContainer");
+    if (!phase || phase.type !== "rest") {
+      container.classList.add("hidden");
+      container.innerHTML = "";
+      return;
+    }
+    const ex = phase.exercise;
+    const cat = phase.category;
+    const setHtml = ex.sets.map(function(s, i) {
+      return '<li>' +
+        '<span class="ex-name">' + (i + 1) + '. ' + escapeHtml(s.name) + '</span>' +
+        '<span class="ex-reps">' + escapeHtml(s.target) + '</span>' +
+      '</li>';
+    }).join("");
+    container.classList.remove("hidden");
+    container.innerHTML =
+      '<div class="workout-card cat-' + cat + '">' +
+        '<span class="category-tag">' + cat + '</span>' +
+        '<h3>' + escapeHtml(ex.name) + '</h3>' +
+        '<div class="equipment">🎯 ' + escapeHtml(ex.target) + '</div>' +
+        '<div class="equipment">🏋 ' + escapeHtml(ex.equipment) + '</div>' +
+        '<ul class="exercise-list">' + setHtml + '</ul>' +
+        '<div class="form-tip"><strong>Form cue:</strong> ' + escapeHtml(ex.formTip) + '</div>' +
+      '</div>';
+  }
+
+  function renderSessionTimeline() {
+    const html = state.plan.map(function(ph, i) {
+      const offsetMin = state.plan.slice(0, i).reduce(function(s, p) { return s + p.durationSec / 60; }, 0);
+      const startTime = new Date(state.sessionStart.getTime() + offsetMin * 60 * 1000);
+      const startStr = formatTimeHHMMSS(startTime);
+      let cls = "timeline-item";
+      if (i < state.currentIndex) cls += " is-done";
+      if (i === state.currentIndex) cls += " is-current";
+      const title = ph.type === "work" ? "Work block" : escapeHtml(ph.exercise.name);
+      const tag = ph.type === "work"
+        ? '<span class="ti-tag">' + (ph.durationSec / 60) + ' min</span>'
+        : '<span class="ti-tag" style="background:' + tagBg(ph.category) + ';color:' + tagInk(ph.category) + ';">' + ph.category + '</span>';
+      return '<div class="' + cls + '">' +
+        '<span class="ti-time">' + startStr + '</span>' +
+        '<span class="ti-title">' + title + '</span>' +
+        tag +
+      '</div>';
+    }).join("");
+    $("sessionTimeline").innerHTML = html;
+  }
+
+  function updateStats() {
+    $("statBlocks").textContent = state.blocksDone;
+    $("statBursts").textContent = state.burstsDone;
+    $("statMinutes").textContent = Math.round(state.activeMinutes);
+    // crude calorie estimate: ~9 kcal/min during exercise bursts
+    $("statCalories").textContent = "~" + Math.round(state.activeMinutes * 9);
+  }
+
+  // ============================================================
+  //   PAUSE / SKIP / END
+  // ============================================================
+  $("pauseBtn").addEventListener("click", function() {
+    state.isPaused = !state.isPaused;
+    $("pauseBtn").textContent = state.isPaused ? "Resume" : "Pause";
+    if (state.isPaused) {
+      showToast("Paused");
+    } else {
+      showToast("Resumed");
+    }
+  });
+  $("skipBtn").addEventListener("click", function() {
+    if (!confirm("Skip this phase?")) return;
+    state.secondsLeft = 0;
+    onPhaseComplete();
+  });
+  $("endSessionBtn").addEventListener("click", function() {
+    if (!confirm("End the session now? Your stats so far will be saved.")) return;
+    finishSession();
+  });
+
+  function stopTimer() {
+    if (state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = null;
+    state.isRunning = false;
+    document.title = "Work-Exercise Intervals";
+  }
+
+  function finishSession() {
+    stopTimer();
+    saveHistory();
+    releaseWakeLock();
+    showAlarm("🎉", "Session Complete!", "You finished " + state.blocksDone + " work blocks and " + state.burstsDone + " exercise bursts. Well done.");
+    $("sessionView").classList.add("hidden");
+    $("setupView").classList.remove("hidden");
+    $("liveWorkoutContainer").classList.add("hidden");
+    loadHistory();
+  }
+
+  // ============================================================
+  //   ALARM SYSTEM
+  // ============================================================
+  function fireAlarm(completedPhase) {
+    playChime();
+    const next = state.plan[state.currentIndex + 1];
+    let icon, title, text;
+    if (completedPhase.type === "work") {
+      icon = "💪";
+      title = "Time to move!";
+      if (next && next.exercise) {
+        text = "Up next: " + next.exercise.name + " (" + (next.durationSec / 60) + " min). Get to it!";
+      } else {
+        text = "Exercise burst incoming.";
+      }
+    } else {
+      icon = "🧠";
+      title = "Back to focus!";
+      if (next) {
+        text = "Next work block: " + (next.durationSec / 60) + " minutes. Lock in.";
+      } else {
+        text = "Session complete!";
+      }
+    }
+    showAlarm(icon, title, text);
+    sendNotification(title, text);
+  }
+
+  function showAlarm(icon, title, text) {
+    $("modalIcon").textContent = icon;
+    $("modalTitle").textContent = title;
+    $("modalText").textContent = text;
+    $("alarmModal").classList.add("is-open");
+    // auto-dismiss after 12s in case user is away from screen
+    setTimeout(function() {
+      $("alarmModal").classList.remove("is-open");
+    }, 12000);
+  }
+  $("modalDismiss").addEventListener("click", function() {
+    $("alarmModal").classList.remove("is-open");
+  });
+
+  // ============================================================
+  //   AUDIO CHIME (synthesized so no external file needed)
+  // ============================================================
+  function primeAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      state.audioCtx = new AC();
+      // Ping a silent buffer to unlock iOS
+      const buf = state.audioCtx.createBuffer(1, 1, 22050);
+      const src = state.audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(state.audioCtx.destination);
+      src.start(0);
+    } catch (e) { console.warn("Audio init failed", e); }
+  }
+
+  function playChime() {
+    if (!state.audioCtx) primeAudio();
+    if (!state.audioCtx) return;
+    const ctx = state.audioCtx;
+    const now = ctx.currentTime;
+    // Triple-bell chime
+    [880, 1320, 880].forEach(function(freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = freq;
+      osc.type = "sine";
+      gain.gain.setValueAtTime(0, now + i * 0.3);
+      gain.gain.linearRampToValueAtTime(0.4, now + i * 0.3 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.3 + 0.6);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.3);
+      osc.stop(now + i * 0.3 + 0.7);
+    });
+  }
+
+  // ============================================================
+  //   BROWSER NOTIFICATIONS
+  // ============================================================
+  $("enableNotifsBtn").addEventListener("click", function() {
+    if (!("Notification" in window)) {
+      showToast("This browser doesn't support notifications");
+      return;
+    }
+    Notification.requestPermission().then(function(perm) {
+      if (perm === "granted") {
+        state.notificationsAllowed = true;
+        showToast("Notifications enabled ✓");
+        new Notification("Notifications on", { body: "You'll get a ping when each interval ends." });
+      } else {
+        showToast("Notifications denied");
+      }
+    });
+  });
+
+  function sendNotification(title, body) {
+    if (!state.notificationsAllowed) return;
+    if (!("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
+    try {
+      new Notification(title, {
+        body: body,
+        silent: false,
+        tag: "interval-coach",
+        requireInteraction: false
+      });
+    } catch (e) { console.warn("Notify failed", e); }
+  }
+
+  // ============================================================
+  //   SCREEN WAKE LOCK
+  // ============================================================
+  async function requestWakeLock() {
+    try {
+      if ("wakeLock" in navigator) {
+        state.wakeLock = await navigator.wakeLock.request("screen");
+        state.wakeLock.addEventListener("release", function() {
+          // Auto re-acquire if page is still visible
+          if (state.isRunning && document.visibilityState === "visible") {
+            requestWakeLock();
+          }
+        });
+      }
+    } catch (e) { console.warn("Wake lock failed", e); }
+  }
+  function releaseWakeLock() {
+    if (state.wakeLock) {
+      state.wakeLock.release().catch(function() {});
+      state.wakeLock = null;
+    }
+  }
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "visible" && state.isRunning && !state.wakeLock) {
+      requestWakeLock();
+    }
+  });
+
+  // ============================================================
+  //   FIRESTORE HISTORY
+  // ============================================================
+  function saveHistory() {
+    if (!state.user) return;
+    const payload = {
+      uid: state.user.uid,
+      email: state.user.email,
+      startedAt: firebase.firestore.Timestamp.fromDate(state.sessionStart),
+      endedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      goal: state.config.goal,
+      workMin: state.config.workMin,
+      restMin: state.config.restMin,
+      totalHr: state.config.totalHr,
+      intensity: state.config.intensity,
+      blocksDone: state.blocksDone,
+      burstsDone: state.burstsDone,
+      activeMin: Math.round(state.activeMinutes),
+      log: state.sessionLog.slice(0, 50)
+    };
+    db.collection("workExerciseSessions").add(payload).catch(function(err) {
+      console.warn("History save failed", err);
+    });
+  }
+
+  function loadHistory() {
+    if (!state.user) return;
+    db.collection("workExerciseSessions")
+      .where("uid", "==", state.user.uid)
+      .orderBy("startedAt", "desc")
+      .limit(8)
+      .get()
+      .then(function(snap) {
+        const list = [];
+        snap.forEach(function(doc) {
+          const d = doc.data();
+          list.push(d);
+        });
+        renderHistory(list);
+      })
+      .catch(function(err) {
+        console.warn("History load failed", err);
+        renderHistory([]);
+      });
+  }
+
+  function renderHistory(list) {
+    const view = $("historyView");
+    if (!list || list.length === 0) {
+      view.classList.add("hidden");
+      return;
+    }
+    view.classList.remove("hidden");
+    const html = list.map(function(s) {
+      const date = s.startedAt && s.startedAt.toDate ? s.startedAt.toDate() : new Date();
+      const dateStr = date.toLocaleString("en-SG", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      return '<div class="history-row">' +
+        '<div>' +
+          '<div class="what">' + s.blocksDone + ' work · ' + s.burstsDone + ' bursts · ' + s.activeMin + 'm active</div>' +
+          '<div class="when">' + dateStr + '</div>' +
+        '</div>' +
+        '<span class="badge">' + escapeHtml(s.goal || "balanced") + '</span>' +
+      '</div>';
+    }).join("");
+    $("historyList").innerHTML = html;
+  }
+
+  // ============================================================
+  //   TOAST
+  // ============================================================
+  let toastTimer;
+  function showToast(msg) {
+    $("toast").textContent = msg;
+    $("toast").classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      $("toast").classList.remove("is-show");
+    }, 2400);
+  }
+
+  // ============================================================
+  //   INITIAL RENDER
+  // ============================================================
+  // (Plan preview rendered after sign-in)
+</script>
+</body>
+</html>
